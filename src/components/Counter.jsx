@@ -1,6 +1,6 @@
 import { React } from "react";
-import { Button, Box } from "@mui/material";
 import { useSelector, useDispatch } from "react-redux";
+
 const Counter = () => {
   // dispatch is used to send an action to the reducer
   const dispatch = useDispatch();
@@ -35,30 +35,37 @@ const Counter = () => {
   };
 
   return (
-    <section className="h-lvh p-5">
+    <section className="h-lvh flex justify-center items-center flex-col space-y-5">
       {/* If showCounterState is true show the counter else hide it */}
       {showCounterState && (
         <>
-          <Box>
+          <main>
             <h1>Counter : {state}</h1>
-          </Box>
+          </main>
 
-          <div className="flex justifiy-center items-center">
-            <button className="bg-blue-500 p-5">Increment</button>
-            <Button variant="outlined" onClick={decrement}>
+          <div className="space-x-2">
+            <button
+              className="bg-blue-700 text-white p-1 rounded-lg  hover:bg-blue-500 duration-200 ease-in "
+              onClick={increment}
+            >
+              Increment
+            </button>
+            <button
+              className="bg-purple-700 p-1 rounded-lg text-white hover:bg-purple-500 duration-200 ease-in"
+              onClick={decrement}
+            >
               Decrement
-            </Button>
+            </button>
           </div>
         </>
       )}
 
-      <Button
-        variant="contained"
-        color="secondary"
+      <button
+        className="bg-teal-700 p-1 rounded-lg text-white hover:bg-teal-500 duration-200 ease-in"
         onClick={showCounterHandler}
       >
         Show / Hide Counter
-      </Button>
+      </button>
     </section>
   );
 };
