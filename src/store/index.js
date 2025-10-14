@@ -11,11 +11,11 @@ const counterReducer = (state = initState, action) => {
   // Write Your Logic Here
 
   if (action.type === "increment") {
-    return { ...state, counter: state.counter + 1 };
+    return { ...state, counter: state.counter + action.payload };
   }
 
   if (action.type == "decrement") {
-    return { ...state, counter: state.counter - 1 };
+    return { ...state, counter: state.counter - action.payload };
   }
 
   if (action.type == "showCounter") {
