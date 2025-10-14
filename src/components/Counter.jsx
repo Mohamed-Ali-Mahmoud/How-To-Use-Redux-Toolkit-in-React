@@ -1,4 +1,4 @@
-import { React } from "react";
+import { React, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
 const Counter = () => {
@@ -33,6 +33,8 @@ const Counter = () => {
     // dispatch will send the action to the reducer
     dispatch(action);
   };
+  // show and hide state 
+  const [showAndHide, setShowAndHide]= useState(false);
 
   return (
     <section className="h-lvh flex justify-center items-center flex-col space-y-5">
@@ -62,9 +64,9 @@ const Counter = () => {
 
       <button
         className="bg-teal-700 p-1 rounded-lg text-white hover:bg-teal-500 duration-200 ease-in"
-        onClick={showCounterHandler}
+        onClick={() => {showCounterHandler(); setShowAndHide(!showAndHide)}}
       >
-        Show / Hide Counter
+        {showAndHide ? 'Hide' : 'Show'}
       </button>
     </section>
   );
