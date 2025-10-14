@@ -28,18 +28,6 @@ const Counter = () => {
     dispatch(action);
   };
 
-  /*
-    ==for optimization==
-    instead of using multiple action, one for increase and one for decrease 
-    we will handle it in one action using parameter.
-  */
-
-  // when page is mount (renderd) set the counter to 10
-  // and run it once only
-  useEffect(() => {
-    actionOperation("increment", 10);
-  }, [actionOperation]);
-
   const showCounterHandler = () => {
     const action = { type: "showCounter" };
     // dispatch action function will send the action to the reducer
@@ -60,13 +48,13 @@ const Counter = () => {
           <div className="space-x-2">
             <button
               className="bg-blue-700 text-white p-2 rounded-lg  hover:bg-blue-500 duration-200 ease-in "
-              onClick={() => actionOperation("increment", 1)}
+              onClick={increment}
             >
               Increment
             </button>
             <button
               className="bg-purple-700 p-2 rounded-lg text-white hover:bg-purple-500 duration-200 ease-in"
-              onClick={() => actionOperation("decrement", 1)}
+              onClick={decrement}
             >
               Decrement
             </button>
