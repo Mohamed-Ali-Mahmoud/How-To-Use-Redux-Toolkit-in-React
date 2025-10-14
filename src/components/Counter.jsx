@@ -47,13 +47,13 @@ const Counter = () => {
 
           <div className="space-x-2">
             <button
-              className="bg-blue-700 text-white p-1 rounded-lg  hover:bg-blue-500 duration-200 ease-in "
+              className="bg-blue-700 text-white p-2 rounded-lg  hover:bg-blue-500 duration-200 ease-in "
               onClick={increment}
             >
               Increment
             </button>
             <button
-              className="bg-purple-700 p-1 rounded-lg text-white hover:bg-purple-500 duration-200 ease-in"
+              className="bg-purple-700 p-2 rounded-lg text-white hover:bg-purple-500 duration-200 ease-in"
               onClick={decrement}
             >
               Decrement
@@ -63,7 +63,7 @@ const Counter = () => {
       )}
 
       <button
-        className="bg-teal-700 p-1 rounded-lg text-white hover:bg-teal-500 duration-200 ease-in"
+        className="bg-teal-700 p-2 rounded-lg text-white hover:bg-teal-500 duration-200 ease-in"
         onClick={() => {showCounterHandler(); setShowAndHide(!showAndHide)}}
       >
         {showAndHide ? 'Hide' : 'Show'}
