@@ -1,60 +1,51 @@
-import { React, useState, useEffect, useCallback } from "react";
+import { React, useState } from "react";
 import { useSelector, useDispatch } from "react-redux";
 
+/* Redux Toolkit*/
+import { counterActions } from "../store/counterSlice";
+import { showCounterActions }  from "../store/showCounterSlice";
+
 const Counter = () => {
-  // dispatch is used to send an action to the reducer
+  //  get the state from createSlice
+  const CounterState = useSelector((state) => state.counter.value);
+
+  // send and action to reducer
   const dispatch = useDispatch();
+   
+    // counter actions
+    const { increment, decrement} = counterActions;
 
-  // useSelector is used to get the state from the store
-  const state = useSelector((state) => {
-    // if state less than 1 return "No Numbers"
-    if (state.counter < 1) {
-      return "No Numbers";
-    }
-    return state.counter;
-  });
+   // show and hide state
+    const [showAndHide, setShowAndHide] = useState(false);
 
-  const showCounterState = useSelector((state) => state.showCounter);
+    // showCounter actions
+    const { toggleCounter } = showCounterActions;
 
-  const increment = () => {
-    const action = { type: "increment", payload: 1 };
-    // dispatch action function will send the action to the reducer
-    dispatch(action);
-  };
+    // get the state from showCounterSlice to make it show and hide
+    // by default is false that meaning it hide 
+    const showCounterState = useSelector((state) => state.showAndHideCounter.showCounter);
 
-  const decrement = () => {
-    const action = { type: "decrement", payload: 1 };
-    // dispatch action function will send the action to the reducer
-    dispatch(action);
-  };
 
-  const showCounterHandler = () => {
-    const action = { type: "showCounter" };
-    // dispatch action function will send the action to the reducer
-    dispatch(action);
-  };
-  // show and hide state
-  const [showAndHide, setShowAndHide] = useState(false);
 
-  return (
+    return (
     <section className="h-lvh flex justify-center items-center flex-col space-y-5">
       {/* If showCounterState is true show the counter else hide it */}
       {showCounterState && (
         <>
           <main>
-            <h1>Counter : {state}</h1>
+            <h1>Counter : {CounterState}</h1>
           </main>
 
           <div className="space-x-2">
             <button
               className="bg-blue-700 text-white p-2 rounded-lg  hover:bg-blue-500 duration-200 ease-in "
-              onClick={increment}
+              onClick={() => dispatch(increment(5))}
             >
               Increment
             </button>
             <button
               className="bg-purple-700 p-2 rounded-lg text-white hover:bg-purple-500 duration-200 ease-in"
-              onClick={decrement}
+              onClick={() => dispatch(decrement(2))}
             >
               Decrement
             </button>
@@ -65,7 +56,7 @@ const Counter = () => {
       <button
         className="bg-teal-700 p-2 rounded-lg text-white hover:bg-teal-500 duration-200 ease-in"
         onClick={() => {
-          showCounterHandler();
+          dispatch(toggleCounter());
           setShowAndHide(!showAndHide);
         }}
       >
