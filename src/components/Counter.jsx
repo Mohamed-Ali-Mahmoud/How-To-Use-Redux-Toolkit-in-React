@@ -6,7 +6,7 @@ import { counterActions } from "../store/counterSlice";
 import { showCounterActions }  from "../store/showCounterSlice";
 
 const Counter = () => {
-  //  get the state from createSlice
+  //  get the state from counterSlice
   const CounterState = useSelector((state) => state.counter.value);
 
   // send and action to reducer
